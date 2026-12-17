@@ -16,7 +16,7 @@ App({
     try {
       if (wx.cloud) {
         wx.cloud.init({
-          // 使用小程序当前关联的环境；如要强制用网站环境，改为 env: 'lexi-d9gb3ruct4fdb9d0e'
+          // 使用小程序当前关联的环境；如要强制指定，把 env 改为具体的云环境 ID
           env: wx.cloud.DYNAMIC_CURRENT_ENV,
           traceUser: true
         })

@@ -113,6 +113,6 @@ G:\Tea/
 - 当前发布（WorkBuddy）：`https://qingyun-tea-74681.app.workbuddy.host/?sharecode=BDXNYYHVIC`
   - ⚠️ 必须带上 `?sharecode=BDXNYYHVIC`；去掉分享码访问会返回 403（2026-12-16 实测）
 - 原 Trae 托管（备用）：`https://37mgjjotuhf7uml5svw.traesite.cn`（实测可直接打开，无需分享码）
-- ~~CloudBase 应用托管：`https://qingyun-tea-lexi-d9gb3ruct4fdb9d0e.webapps.tcloudbase.com`~~（2026-12-16 实测打开是别的项目「月读 YueRead」，链接无效，勿用）
+- ~~CloudBase 应用托管：`https://qingyun-tea-<云环境ID>.webapps.tcloudbase.com`~~（2026-12-16 实测打开是别的项目「月读 YueRead」，链接无效，勿用。真实环境 ID 见本地 `.env.local`）
 
 > 注意：静态托管使用 hash 路由（`/#/products`），刷新子页面和深链无需额外路由重写。若改用 history 路由，必须把未命中的路径回写到 `/index.html`。

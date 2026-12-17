@@ -1,11 +1,12 @@
 // 云函数 getProducts
 // 读取网站共用的 CloudBase 数据表 qingyun_products，返回给小程序。
-// 数据源与网站 src/lib/cloudbase.ts 一致：环境 lexi-d9gb3ruct4fdb9d0e，schema public。
+// 数据源与网站 src/lib/cloudbase.ts 一致：schema public 的 qingyun_products 表。
 // 若读取失败，返回空数组，客户端会自动回退到本地内置数据。
+// 注意：云环境 ID 不写死在代码里，部署时在云函数环境变量 CLOUD_ENV_ID 中配置。
 const cloud = require('wx-server-sdk')
 cloud.init({ env: cloud.DYNAMIC_CURRENT_ENV })
 
-const APP_ENV = 'lexi-d9gb3ruct4fdb9d0e'
+const APP_ENV = process.env.CLOUD_ENV_ID || ''
 const REGION = 'ap-shanghai'
 const SCHEMA = 'public'
 

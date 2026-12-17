@@ -1,6 +1,8 @@
 import type { Product } from '../data/products'
 
-const ENV_ID = 'lexi-d9gb3ruct4fdb9d0e'
+// 云环境 ID 从构建时环境变量注入；未配置时 fetchCloudProducts 直接跳过，页面回退本地数据。
+// 本地真值写在 .env.local（已被 .gitignore 忽略，不会进公开仓库）。
+const ENV_ID = (import.meta.env.VITE_CLOUD_ENV_ID as string | undefined) || ''
 const REGION = 'ap-shanghai'
 // CloudBase 网关只暴露 public schema，清韵的表统一使用 qingyun_ 前缀隔离。
 const SCHEMA = 'public'
@@ -120,6 +122,8 @@ const toProduct = (row: Record<string, unknown>): Product | null => {
 
 /** 读取 qingyun_products 中已上架的产品；调用方在失败时回退到本地数据。 */
 export const fetchCloudProducts = async (): Promise<Product[]> => {
+  // 未配置云环境时直接返回空，调用方回退本地数据，避免无谓的初始化与报错噪音。
+  if (!ENV_ID) return []
   const client = await getClient()
   const { data, error } = await client
     .from('qingyun_products')
