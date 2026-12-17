@@ -1,0 +1,89 @@
+<view class="page detail-page" style="--fs: {{fs}}">
+  <!-- 茶知识详情 -->
+  <block wx:if="{{type==='tea' && tea}}">
+    <view class="detail-hero">
+      <image src="{{tea.image}}" mode="aspectFill" class="detail-bg" />
+      <view class="detail-shade"></view>
+      <view class="detail-hero-inner">
+        <text class="detail-en">{{tea.en}} · {{tea.category}}</text>
+        <text class="detail-name">{{tea.name}}</text>
+        <text class="detail-tagline">{{tea.tagline}}</text>
+      </view>
+    </view>
+    <view class="detail-body">
+      <view class="detail-quick">
+        <view class="quick-item"><text class="quick-label">发酵</text><text class="quick-value">{{tea.fermentation}}</text></view>
+        <view class="quick-item"><text class="quick-label">水温</text><text class="quick-value">{{tea.brewTemp}}</text></view>
+        <view class="quick-item"><text class="quick-label">冲泡</text><text class="quick-value">{{brewSpec ? brewSpec.steepCount : '看泡茶页'}}</text></view>
+      </view>
+
+      <view class="detail-section">
+        <text class="kicker">工艺特点</text>
+        <text class="detail-text">{{tea.features}}</text>
+      </view>
+      <view class="detail-section">
+        <text class="kicker">香气</text>
+        <text class="detail-text">{{tea.aroma}}</text>
+      </view>
+      <view class="detail-section">
+        <text class="kicker">滋味</text>
+        <text class="detail-text">{{tea.taste}}</text>
+      </view>
+      <view class="detail-section">
+        <text class="kicker">适合谁</text>
+        <text class="detail-text">{{tea.suitableFor}}</text>
+      </view>
+      <view class="detail-section">
+        <text class="kicker">什么场景喝</text>
+        <text class="detail-text">{{tea.occasions}}</text>
+      </view>
+
+      <view class="brew-quick" wx:if="{{brewSpec}}" bind:tap="goBrew">
+        <text class="brew-quick-title">冲泡速览 · {{brewSpec.name}}</text>
+        <text class="brew-quick-line">{{brewSpec.leaf}} / {{brewSpec.waterMl}}ml / {{brewSpec.temp}} / 首泡 {{brewSpec.firstSteep}}</text>
+        <text class="brew-quick-link">查看完整冲泡步骤 →</text>
+      </view>
+
+      <view class="note-box"><text class="note-text muted">{{note}}</text></view>
+    </view>
+    <view class="detail-actions">
+      <view class="action-fav {{isFav?'on':''}}" bind:tap="toggleFav">{{isFav?'★ 已收藏':'☆ 收藏'}}</view>
+      <view class="action-brew" bind:tap="goBrew">去泡茶</view>
+    </view>
+  </block>
+
+  <!-- 门店产品详情 -->
+  <block wx:if="{{type==='product' && product}}">
+    <view class="detail-hero">
+      <image src="{{product.image}}" mode="aspectFill" class="detail-bg" />
+      <view class="detail-shade"></view>
+      <view class="detail-hero-inner">
+        <text class="detail-en">{{product.eyebrow}}</text>
+        <text class="detail-name">{{product.name}}</text>
+        <text class="detail-tagline">{{product.description}}</text>
+      </view>
+    </view>
+    <view class="detail-body">
+      <view class="detail-section">
+        <text class="kicker">产品说明</text>
+        <text class="detail-text">{{product.detail}}</text>
+      </view>
+      <view class="detail-section" wx:if="{{product.notes}}">
+        <text class="kicker">风味</text>
+        <view class="note-chips">
+          <text class="chip" wx:for="{{product.notes}}" wx:key="*this">{{item}}</text>
+        </view>
+      </view>
+      <view class="detail-section">
+        <text class="kicker">规格</text>
+        <text class="detail-text">{{product.weight || '待补充'}}</text>
+      </view>
+      <view class="note-box"><text class="note-text muted">{{note}}</text></view>
+    </view>
+    <view class="detail-actions" wx:if="{{product}}">
+      <view class="product-weight">{{product.weight}} · 规格与价格以门店为准</view>
+      <view class="action-brew" bind:tap="addCart">＋ 加入茶篮</view>
+    </view>
+  </block>
+  <font-control bind:change="onFontChange" />
+</view>

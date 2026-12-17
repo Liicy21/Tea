@@ -1,0 +1,50 @@
+<view class="page brew-page" style="--fs: {{fs}}">
+  <view class="page-head">
+    <text class="kicker">BREW GUIDE</text>
+    <text class="display">泡一杯茶</text>
+    <text class="head-desc muted">选茶类，看参数，按步骤来。</text>
+  </view>
+
+  <!-- 茶类选择 -->
+  <view class="tea-picker">
+    <view class="picker-item {{current.id===item.id?'active':''}}" wx:for="{{specs}}" wx:key="id" bind:tap="selectTea" data-id="{{item.id}}">{{item.name}}</view>
+  </view>
+
+  <block wx:if="{{current}}">
+    <!-- 参数卡 -->
+    <view class="param-card">
+      <text class="param-en">{{current.en}}</text>
+      <text class="param-name">{{current.name}}</text>
+      <view class="param-grid">
+        <view class="param-item"><text class="param-label">投茶</text><text class="param-value">{{current.leaf}}</text></view>
+        <view class="param-item"><text class="param-label">水量</text><text class="param-value">{{current.waterMl}}ml</text></view>
+        <view class="param-item"><text class="param-label">水温</text><text class="param-value">{{current.temp}}</text></view>
+        <view class="param-item"><text class="param-label">器具</text><text class="param-value small">{{current.vessel}}</text></view>
+      </view>
+      <view class="param-rows">
+        <view class="param-row"><text class="row-label">首泡</text><text class="row-value">{{current.firstSteep}}</text></view>
+        <view class="param-row"><text class="row-label">续泡</text><text class="row-value">{{current.laterSteep}}</text></view>
+        <view class="param-row"><text class="row-label">洗茶</text><text class="row-value">{{current.rinse}}</text></view>
+        <view class="param-row"><text class="row-label">泡数</text><text class="row-value">{{current.steepCount}}</text></view>
+      </view>
+    </view>
+
+    <!-- 步骤 -->
+    <view class="steps-section">
+      <text class="kicker">冲泡步骤</text>
+      <view class="step" wx:for="{{current.steps}}" wx:key="*this">
+        <text class="step-num">{{index + 1}}</text>
+        <text class="step-text">{{item}}</text>
+      </view>
+    </view>
+
+    <!-- 常见错误 -->
+    <view class="mistake-box">
+      <text class="kicker">常见误区</text>
+      <text class="mistake-text">{{current.beginnerMistake}}</text>
+    </view>
+
+    <view class="note-box"><text class="note-text muted">{{disclaimer}}</text></view>
+  </block>
+  <font-control bind:change="onFontChange" />
+</view>

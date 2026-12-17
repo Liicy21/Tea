@@ -1,0 +1,55 @@
+<view class="page tea-page" style="--fs: {{fs}}">
+  <!-- 页头 -->
+  <view class="page-head">
+    <text class="kicker">TEA / KNOWLEDGE</text>
+    <text class="display">认识茶</text>
+    <text class="head-desc muted">五类茶的工艺与风味，从英德红茶与绿茶开始。</text>
+  </view>
+
+  <!-- 切换 -->
+  <view class="sub-tabs">
+    <view class="sub-tab {{tab==='types'?'active':''}}" bind:tap="switchTab" data-tab="types">茶类知识</view>
+    <view class="sub-tab {{tab==='products'?'active':''}}" bind:tap="switchTab" data-tab="products">门店品类</view>
+  </view>
+
+  <!-- 茶类知识 -->
+  <view wx:if="{{tab==='types'}}" class="tea-list">
+    <view class="tea-card" wx:for="{{teaTypes}}" wx:key="id" bind:tap="goDetail" data-id="{{item.id}}">
+      <view class="tea-thumb thumb">
+        <image src="{{item.image}}" mode="aspectFill" />
+        <view class="tea-overlay"></view>
+        <view class="tea-card-top">
+          <text class="tea-en">{{item.en}}</text>
+          <text class="tea-temp">{{item.brewTemp}}</text>
+        </view>
+        <text class="tea-card-name">{{item.name}}</text>
+      </view>
+      <view class="tea-card-body">
+        <text class="tea-tagline">{{item.tagline}}</text>
+        <view class="tea-meta"><text class="meta-label">发酵</text><text class="meta-value">{{item.fermentation}}</text></view>
+        <text class="tea-aroma muted">{{item.aroma}}</text>
+      </view>
+    </view>
+    <view class="note-box">
+      <text class="note-text muted">{{note}}</text>
+    </view>
+  </view>
+
+  <!-- 门店品类 -->
+  <view wx:if="{{tab==='products'}}" class="product-list">
+    <view class="product-item" wx:for="{{products}}" wx:key="id" bind:tap="goDetail" data-id="{{item.id}}">
+      <view class="product-thumb thumb"><image src="{{item.image}}" mode="aspectFill" /></view>
+      <view class="product-info">
+        <text class="en">{{item.eyebrow}}</text>
+        <text class="h3">{{item.name}}</text>
+        <text class="muted product-desc">{{item.description}}</text>
+        <text wx:if="{{item.weight}}" class="weight-text">{{item.weight}} · 详情见门店</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="brew-entry" bind:tap="goBrew">
+    <text>想知道怎么泡？看冲泡指南 →</text>
+  </view>
+  <font-control bind:change="onFontChange" />
+</view>

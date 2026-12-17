@@ -1,0 +1,32 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/tea/tea",
+    "pages/tea-detail/tea-detail",
+    "pages/choose/choose",
+    "pages/brew/brew",
+    "pages/mine/mine"
+  ],
+  "window": {
+    "backgroundColor": "#f4f0e6",
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#2d4a3a",
+    "navigationBarTitleText": "清韵茶庄",
+    "navigationBarTextStyle": "white"
+  },
+  "tabBar": {
+    "color": "#8a918a",
+    "selectedColor": "#ae6c4e",
+    "backgroundColor": "#fbfaf6",
+    "borderStyle": "black",
+    "list": [
+      { "pagePath": "pages/index/index", "text": "首页" },
+      { "pagePath": "pages/tea/tea", "text": "茶叶" },
+      { "pagePath": "pages/choose/choose", "text": "选茶" },
+      { "pagePath": "pages/mine/mine", "text": "我的" }
+    ]
+  },
+  "sitemapLocation": "sitemap.json",
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents"
+}

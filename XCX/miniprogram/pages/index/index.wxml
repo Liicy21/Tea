@@ -1,0 +1,76 @@
+<view class="page home" style="--fs: {{fs}}">
+  <!-- 品牌首屏 -->
+  <view class="hero">
+    <image class="hero-bg" src="{{heroImage}}" mode="aspectFill" />
+    <view class="hero-shade"></view>
+    <view class="hero-inner">
+      <view class="hero-top">
+        <text class="hero-brand">{{site.name}}</text>
+        <text class="hero-en">{{site.nameEn}} · {{site.region}}</text>
+      </view>
+      <view class="hero-content">
+        <text class="hero-kicker">英德茶，从山里来。</text>
+        <view class="hero-title">广东英德的<text class="hero-em">红茶与绿茶</text></view>
+        <text class="hero-sub">{{site.slogan}}</text>
+        <view class="hero-btn" bind:tap="goProducts">看门店品类 →</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 门店在售 -->
+  <view class="section">
+    <view class="section-head">
+      <view>
+        <text class="kicker">AT THE SHOP / 门店在售</text>
+        <text class="h2">产品与价格</text>
+      </view>
+    </view>
+    <text class="section-note muted">价格为展示占位，实际规格、等级与售价以门店确认为准。</text>
+    <view class="product-list">
+      <view class="product-item" wx:for="{{products}}" wx:key="id">
+        <view class="product-thumb thumb" bind:tap="goDetail" data-id="{{item.id}}">
+          <image src="{{item.image}}" mode="aspectFill" />
+        </view>
+        <view class="product-info">
+          <text class="en">{{item.eyebrow}}</text>
+          <text class="h3">{{item.name}}</text>
+          <text class="product-desc muted">{{item.description}}</text>
+          <view class="product-buy">
+            <view class="product-weight">{{item.weight}} · 产品详情见门店</view>
+            <view class="add-btn" bind:tap="addCart" data-id="{{item.id}}">＋ 茶篮</view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="rule"></view>
+
+  <!-- 三个入口 -->
+  <view class="section">
+    <text class="kicker">QUICK GUIDE</text>
+    <text class="h2">三个入口。</text>
+    <view class="guide-list">
+      <view class="guide-item" wx:for="{{guides}}" wx:key="index" bind:tap="goGuide" data-path="{{item.path}}">
+        <text class="guide-index">{{item.index}}</text>
+        <view class="guide-body">
+          <text class="h3">{{item.title}}</text>
+          <text class="muted guide-text">{{item.text}}</text>
+        </view>
+        <text class="guide-arrow">→</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 到店 -->
+  <view class="visit section section-paper">
+    <text class="kicker">COME BY SOMETIME</text>
+    <text class="h2">路过的话，来喝杯茶。</text>
+    <view class="visit-info">
+      <view class="visit-row"><text class="visit-label">门店地址</text><text class="visit-value">{{site.address}}</text></view>
+      <view class="visit-row"><text class="visit-label">营业时间</text><text class="visit-value">{{site.hours}}</text></view>
+    </view>
+    <text class="placeholder-tag">真实门店资料待补充</text>
+  </view>
+  <font-control bind:change="onFontChange" />
+</view>

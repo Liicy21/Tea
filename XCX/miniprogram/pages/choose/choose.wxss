@@ -1,0 +1,38 @@
+/* 选茶 */
+.page-head { padding: 48rpx 40rpx 32rpx; display: flex; flex-direction: column; }
+.page-head .display { margin-top: 20rpx; }
+.head-desc { font-size: calc(28rpx * var(--fs, 1)); margin-top: 16rpx; }
+
+.sub-tabs { display: flex; padding: 0 40rpx; border-bottom: 1rpx solid rgba(37,53,44,.18); }
+.sub-tab { flex: 1; text-align: center; padding: 24rpx 0; font-size: calc(27rpx * var(--fs, 1)); color: #58695d; position: relative; }
+.sub-tab.active { color: #ae6c4e; }
+.sub-tab.active:after { content: ''; position: absolute; bottom: 0; left: 30%; right: 30%; height: 3rpx; background: #ae6c4e; }
+
+.daily-list { padding: 32rpx 40rpx; display: flex; flex-direction: column; gap: 32rpx; }
+.pref-card { background: #fbfaf6; padding: 30rpx; border-radius: 8rpx; }
+.pref-head { display: flex; flex-direction: column; padding-bottom: 20rpx; border-bottom: 1rpx solid rgba(37,53,44,.12); }
+.pref-profile { font-size: calc(27rpx * var(--fs, 1)); margin-top: 4rpx; }
+.tea-rec { display: flex; align-items: center; padding: 22rpx 0; border-bottom: 1rpx solid rgba(37,53,44,.08); }
+.rec-name { font-family: "Songti SC", "SimSun", serif; font-size: calc(30rpx * var(--fs, 1)); width: 150rpx; flex-shrink: 0; }
+.rec-reason { flex: 1; font-size: calc(26rpx * var(--fs, 1)); padding-right: 12rpx; }
+.rec-arrow { color: #ae6c4e; font-size: calc(30rpx * var(--fs, 1)); }
+.pref-tip { font-size: calc(26rpx * var(--fs, 1)); color: #58695d; margin-top: 20rpx; line-height: 1.7; }
+.tip-label { color: #ae6c4e; margin-right: 12rpx; }
+
+.gift-list { padding: 32rpx 40rpx; display: flex; flex-direction: column; gap: 20rpx; }
+.gift-card { background: #fbfaf6; border-radius: 8rpx; overflow: hidden; }
+.gift-head { display: flex; align-items: center; justify-content: space-between; padding: 28rpx 30rpx; }
+.gift-title { display: flex; flex-direction: column; }
+.gift-sub { font-size: calc(26rpx * var(--fs, 1)); margin-top: 4rpx; }
+.gift-toggle { font-size: calc(44rpx * var(--fs, 1)); color: #ae6c4e; font-weight: 300; }
+.gift-detail { padding: 0 30rpx 30rpx; border-top: 1rpx solid rgba(37,53,44,.1); }
+.gift-block { margin-top: 26rpx; display: flex; flex-direction: column; }
+.gift-teas { display: flex; flex-wrap: wrap; gap: 14rpx; margin-top: 12rpx; }
+.gift-tea { font-size: calc(27rpx * var(--fs, 1)); color: #2d4a3a; border: 1rpx solid #2d4a3a; padding: 6rpx 18rpx; border-radius: 30rpx; }
+.gift-text { font-size: calc(27rpx * var(--fs, 1)); color: #58695d; margin-top: 8rpx; line-height: 1.7; }
+.gift-block.caution .gift-text { color: #ae6c4e; }
+
+.note-box { margin-top: 16rpx; padding: 24rpx; background: #e7e0d2; border-left: 3rpx solid #ae6c4e; }
+.note-text { font-size: calc(26rpx * var(--fs, 1)); }
+
+.brew-entry { margin: 28rpx 40rpx 50rpx; padding: 30rpx; border: 1rpx solid #2d4a3a; text-align: center; font-size: calc(27rpx * var(--fs, 1)); color: #2d4a3a; }

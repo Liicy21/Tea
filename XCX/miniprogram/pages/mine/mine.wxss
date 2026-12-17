@@ -1,0 +1,51 @@
+/* 我的 */
+.mine-head { padding: 48rpx 40rpx 32rpx; display: flex; flex-direction: column; }
+.mine-head .display { margin-top: 20rpx; }
+.head-sub { font-size: calc(24rpx * var(--fs, 1)); margin-top: 14rpx; }
+
+.sub-tabs { display: flex; padding: 0 40rpx; border-bottom: 1rpx solid rgba(37,53,44,.18); }
+.sub-tab { flex: 1; text-align: center; padding: 24rpx 0; font-size: calc(27rpx * var(--fs, 1)); color: #58695d; position: relative; }
+.sub-tab.active { color: #ae6c4e; }
+.sub-tab.active:after { content: ''; position: absolute; bottom: 0; left: 25%; right: 25%; height: 3rpx; background: #ae6c4e; }
+
+.empty { display: flex; flex-direction: column; align-items: center; padding: 100rpx 60rpx; }
+.empty-icon { width: 120rpx; height: 120rpx; border: 1rpx solid #2d4a3a; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: "Songti SC", "SimSun", serif; font-size: calc(44rpx * var(--fs, 1)); color: #2d4a3a; }
+.empty-title { font-family: "Songti SC", "SimSun", serif; font-size: calc(34rpx * var(--fs, 1)); margin-top: 30rpx; }
+.empty .muted { font-size: calc(24rpx * var(--fs, 1)); margin-top: 12rpx; text-align: center; }
+
+.cart-pane, .fav-pane, .contact-pane { padding: 32rpx 40rpx 60rpx; }
+.cart-list { display: flex; flex-direction: column; gap: 24rpx; }
+.cart-item { display: flex; align-items: flex-start; background: #fbfaf6; padding: 20rpx; border-radius: 8rpx; position: relative; }
+.cart-thumb { width: 150rpx; height: 150rpx; border-radius: 6rpx; flex-shrink: 0; }
+.cart-info { flex: 1; padding-left: 20rpx; display: flex; flex-direction: column; }
+.cart-name { font-family: "Songti SC", "SimSun", serif; font-size: calc(30rpx * var(--fs, 1)); }
+.cart-weight { font-size: calc(22rpx * var(--fs, 1)); margin-top: 2rpx; }
+.cart-bottom { display: flex; align-items: center; justify-content: space-between; margin-top: 14rpx; }
+.cart-price { color: #ae6c4e; font-size: calc(28rpx * var(--fs, 1)); }
+.qty-ctrl { display: flex; align-items: center; }
+.qty-btn { width: 48rpx; height: 48rpx; border: 1rpx solid rgba(37,53,44,.25); display: flex; align-items: center; justify-content: center; font-size: calc(28rpx * var(--fs, 1)); }
+.qty-num { width: 56rpx; text-align: center; font-size: calc(26rpx * var(--fs, 1)); }
+.remove-btn { position: absolute; top: 12rpx; right: 16rpx; font-size: calc(34rpx * var(--fs, 1)); color: #8a918a; }
+
+.cart-summary { margin-top: 32rpx; padding: 28rpx; background: #e7e0d2; border-radius: 8rpx; }
+.summary-row { display: flex; justify-content: space-between; align-items: baseline; font-size: calc(27rpx * var(--fs, 1)); }
+.summary-total { font-family: "Songti SC", "SimSun", serif; font-size: calc(44rpx * var(--fs, 1)); color: #ae6c4e; }
+.summary-note { font-size: calc(22rpx * var(--fs, 1)); margin-top: 8rpx; }
+.summary-actions { display: flex; gap: 20rpx; margin-top: 24rpx; }
+.summary-actions .btn { flex: 1; }
+
+.fav-list { display: flex; flex-direction: column; gap: 20rpx; }
+.fav-item { display: flex; align-items: center; background: #fbfaf6; padding: 18rpx; border-radius: 8rpx; }
+.fav-thumb { width: 130rpx; height: 130rpx; border-radius: 6rpx; flex-shrink: 0; }
+.fav-info { flex: 1; padding-left: 20rpx; display: flex; flex-direction: column; }
+.fav-tagline { font-size: calc(23rpx * var(--fs, 1)); margin-top: 4rpx; }
+.fav-arrow { color: #ae6c4e; font-size: calc(32rpx * var(--fs, 1)); }
+
+.contact-card { background: #fbfaf6; padding: 40rpx; border-radius: 10rpx; display: flex; flex-direction: column; }
+.contact-brand { font-family: "Songti SC", "SimSun", serif; font-size: calc(52rpx * var(--fs, 1)); }
+.contact-en { font-size: calc(20rpx * var(--fs, 1)); letter-spacing: 3rpx; margin-top: 6rpx; }
+.contact-row { display: flex; flex-direction: column; padding: 24rpx 0; border-bottom: 1rpx solid rgba(37,53,44,.12); }
+.c-label { font-size: calc(22rpx * var(--fs, 1)); color: #58695d; letter-spacing: 2rpx; }
+.c-value { font-family: "Songti SC", "SimSun", serif; font-size: calc(30rpx * var(--fs, 1)); margin-top: 4rpx; }
+.contact-call { margin-top: 32rpx; background: #2d4a3a; color: #fbfaf6; text-align: center; padding: 22rpx; font-size: calc(28rpx * var(--fs, 1)); border-radius: 6rpx; }
+.contact-card .placeholder-tag { margin-top: 24rpx; align-self: flex-start; }

@@ -1,0 +1,65 @@
+<view class="page choose-page" style="--fs: {{fs}}">
+  <view class="page-head">
+    <text class="kicker">FIND YOUR TEA</text>
+    <text class="display">选一杯茶</text>
+    <text class="head-desc muted">按口味或场景，找到适合你的那一款。</text>
+  </view>
+
+  <view class="sub-tabs">
+    <view class="sub-tab {{tab==='daily'?'active':''}}" bind:tap="switchTab" data-tab="daily">自己喝</view>
+    <view class="sub-tab {{tab==='gift'?'active':''}}" bind:tap="switchTab" data-tab="gift">送别人</view>
+  </view>
+
+  <!-- 自己喝 -->
+  <view wx:if="{{tab==='daily'}}" class="daily-list">
+    <view class="pref-card" wx:for="{{daily}}" wx:key="id">
+      <view class="pref-head">
+        <text class="h3">{{item.title}}</text>
+        <text class="muted pref-profile">{{item.profile}}</text>
+      </view>
+      <view class="tea-rec" wx:for="{{item.teas}}" wx:for-item="t" wx:key="teaId" bind:tap="goTea" data-id="{{t.teaId}}">
+        <text class="rec-name">{{t.teaName}}</text>
+        <text class="rec-reason muted">{{t.reason}}</text>
+        <text class="rec-arrow">→</text>
+      </view>
+      <view class="pref-tip"><text class="tip-label">小提示</text>{{item.tip}}</view>
+    </view>
+  </view>
+
+  <!-- 送别人 -->
+  <view wx:if="{{tab==='gift'}}" class="gift-list">
+    <view class="gift-card" wx:for="{{gifts}}" wx:key="id">
+      <view class="gift-head" bind:tap="toggleGift" data-id="{{item.id}}">
+        <view class="gift-title">
+          <text class="h3">{{item.title}}</text>
+          <text class="muted gift-sub">{{item.subtitle}}</text>
+        </view>
+        <text class="gift-toggle">{{activeGift===item.id?'−':'＋'}}</text>
+      </view>
+      <view wx:if="{{activeGift===item.id}}" class="gift-detail">
+        <view class="gift-block">
+          <text class="kicker">推荐茶类</text>
+          <view class="gift-teas">
+            <text class="gift-tea" wx:for="{{item.teaNames}}" wx:for-item="tea" wx:key="id" bind:tap="goTea" data-id="{{tea.id}}">{{tea.name}} →</text>
+          </view>
+        </view>
+        <view class="gift-block">
+          <text class="kicker">为什么这样选</text>
+          <text class="gift-text" wx:for="{{item.reasons}}" wx:for-item="r" wx:key="*this">· {{r}}</text>
+        </view>
+        <view class="gift-block">
+          <text class="kicker">预算参考</text>
+          <text class="gift-text" wx:for="{{item.budget}}" wx:for-item="b" wx:key="*this">· {{b}}</text>
+        </view>
+        <view class="gift-block caution">
+          <text class="kicker">注意事项</text>
+          <text class="gift-text" wx:for="{{item.cautions}}" wx:for-item="c" wx:key="*this">· {{c}}</text>
+        </view>
+      </view>
+    </view>
+    <view class="note-box"><text class="note-text muted">{{giftDisclaimer}}</text></view>
+  </view>
+
+  <view class="brew-entry" bind:tap="goBrew"><text>想知道怎么泡？看冲泡指南 →</text></view>
+  <font-control bind:change="onFontChange" />
+</view>

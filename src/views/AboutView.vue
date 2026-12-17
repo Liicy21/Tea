@@ -1,0 +1,8 @@
+<script setup lang="ts">
+const storyImage = '/images/tea-table-v2.webp'
+const landscapeImage = '/images/hero-v2.webp'
+</script>
+
+<template>
+  <div class="page-view about-page"><section class="page-hero about-hero section-pad"><div><span class="kicker">ABOUT QINGYUN / 02</span><h1>从一片叶子，<br /><i>认识一块土地。</i></h1></div><div class="page-hero-note"><span>广东英德 · 岭南</span><p>这里不虚构一段历史。我们从地域、茶与日常出发，慢慢建立清韵茶庄的品牌叙事。</p></div></section><section class="about-story section-pad section-paper"><div class="story-image"><img :src="storyImage" alt="安静的岭南茶席" /><span>03 / A TABLE IN LINGNAN</span></div><div class="story-copy"><span class="kicker">A QUIET BEGINNING</span><h2>茶不是远方，<br /><i>是每天都能靠近的事。</i></h2><p>英德茶是清韵茶庄的核心。红茶的温润、绿茶的清新，来自广东英德这片被山地、雨水和时间共同塑造的土地。</p><p>【品牌创立时间、人物经历和门店故事待补充】在真实资料补齐之前，我们保留必要的留白，不把未经确认的内容写成历史。</p></div></section><section class="region-band section-pad"><div class="region-heading"><span class="kicker">A SENSE OF PLACE</span><h2>岭南的好，<br /><i>不止一种味道。</i></h2></div><div class="region-image"><img :src="landscapeImage" alt="英德茶山晨雾" /><span>YINGDE / GUANGDONG</span></div><div class="region-copy"><p>茶叶之外，还有适合佐茶的地方风物。我们让它们各自保持清楚的身份，不混淆，也不喧哗。</p><RouterLink to="/products" class="text-link">浏览茶与风物 <span>→</span></RouterLink></div></section><section class="principles section-pad"><div class="section-top"><div><span class="kicker">OUR PRINCIPLES</span><h2>三件想坚持的事。</h2></div></div><div class="principle-grid"><div><b>01</b><h3>让信息真实</h3><p>不虚构产地、荣誉或认证。每一份资料，都等待清楚的来源。</p></div><div><b>02</b><h3>让选择简单</h3><p>用容易理解的方式介绍茶与物产，把复杂留在茶庄内部。</p></div><div><b>03</b><h3>让相处舒服</h3><p>不催促，不喧哗。欢迎你按自己的节奏，认识一杯茶。</p></div></div></section></div>
+</template>

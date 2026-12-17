@@ -1,0 +1,70 @@
+/* 字号调节悬浮组件 —— 大按钮、高对比，照顾老年用户 */
+.fc-root { position: relative; }
+
+.fc-mask {
+  position: fixed; inset: 0; z-index: 90;
+  background: rgba(24, 51, 41, .34);
+}
+
+.fc-fab {
+  position: fixed;
+  right: 28rpx;
+  bottom: calc(150rpx + env(safe-area-inset-bottom));
+  z-index: 92;
+  width: 96rpx; height: 96rpx;
+  border-radius: 50%;
+  background: var(--green-deep, #183329);
+  border: 3rpx solid var(--red, #ae6c4e);
+  box-shadow: 0 8rpx 24rpx rgba(24, 51, 41, .32);
+  display: flex; align-items: center; justify-content: center;
+}
+.fc-fab-a { color: #f4f0e6; font-size: 40rpx; font-weight: 600; line-height: 1; }
+.fc-fab-plus { color: #d99a76; font-size: 26rpx; line-height: 1; margin-left: 2rpx; margin-top: -16rpx; }
+
+.fc-panel {
+  position: fixed;
+  left: 40rpx; right: 40rpx;
+  bottom: calc(270rpx + env(safe-area-inset-bottom));
+  z-index: 91;
+  background: #fbfaf6;
+  border: 2rpx solid rgba(37, 53, 44, .18);
+  border-radius: 20rpx;
+  padding: 34rpx 30rpx 26rpx;
+  box-shadow: 0 16rpx 50rpx rgba(24, 51, 41, .26);
+}
+
+.fc-title {
+  font-family: "Songti SC", "SimSun", serif;
+  font-size: 40rpx; color: var(--ink, #25352c); text-align: center;
+}
+.fc-tip { font-size: 24rpx; color: var(--green-soft, #58695d); text-align: center; margin-top: 6rpx; }
+
+.fc-options { display: flex; margin-top: 28rpx; }
+.fc-option {
+  flex: 1; position: relative;
+  margin: 0 8rpx;
+  padding: 26rpx 6rpx 20rpx;
+  border: 2rpx solid rgba(37, 53, 44, .18);
+  border-radius: 14rpx;
+  text-align: center;
+  background: #fff;
+}
+.fc-option.active {
+  border-color: var(--red, #ae6c4e);
+  background: #f7ede4;
+}
+.fc-sample { display: block; color: var(--ink, #25352c); line-height: 1.2; }
+.fc-label { display: block; font-size: 26rpx; color: var(--green-soft, #58695d); margin-top: 12rpx; }
+.fc-option.active .fc-label { color: var(--red, #ae6c4e); font-weight: 600; }
+.fc-check {
+  position: absolute; top: -14rpx; right: -10rpx;
+  width: 40rpx; height: 40rpx; border-radius: 50%;
+  background: var(--red, #ae6c4e); color: #fff;
+  font-size: 26rpx; line-height: 40rpx; text-align: center;
+}
+
+.fc-close {
+  text-align: center; font-size: 26rpx; color: var(--green-soft, #58695d);
+  margin-top: 24rpx; padding-top: 18rpx;
+  border-top: 1rpx solid rgba(37, 53, 44, .12);
+}

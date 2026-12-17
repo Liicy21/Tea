@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "清韵茶庄",
+  "navigationBarBackgroundColor": "#183329",
+  "navigationBarTextStyle": "white",
+  "usingComponents": {
+    "font-control": "/components/font-control/font-control"
+  }
+}

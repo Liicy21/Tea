@@ -1,0 +1,25 @@
+<!-- 字号悬浮调节：右下角按钮，展开三档 -->
+<view class="fc-root">
+  <view wx:if="{{open}}" class="fc-mask" bindtap="toggle"></view>
+  <view wx:if="{{open}}" class="fc-panel" catchtap="stop">
+    <view class="fc-title">字体大小</view>
+    <view class="fc-tip">选择后全店页面生效</view>
+    <view class="fc-options">
+      <view
+        wx:for="{{levels}}"
+        wx:key="key"
+        class="fc-option {{current === item.key ? 'active' : ''}}"
+        data-key="{{item.key}}"
+        bindtap="choose"
+      >
+        <text class="fc-sample" style="font-size: {{34 * item.value}}rpx">{{item.sample}}</text>
+        <text class="fc-label">{{item.label}}</text>
+        <view wx:if="{{current === item.key}}" class="fc-check">✓</view>
+      </view>
+    </view>
+    <view class="fc-close" bindtap="toggle">收起</view>
+  </view>
+  <view class="fc-fab" bindtap="toggle" aria-label="调节字体大小">
+    <text class="fc-fab-a">A</text><text class="fc-fab-plus">+</text>
+  </view>
+</view>

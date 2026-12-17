@@ -1,0 +1,85 @@
+<view class="page mine-page" style="--fs: {{fs}}">
+  <view class="mine-head">
+    <text class="kicker">MY TEA</text>
+    <text class="display">我的茶事</text>
+    <text class="muted head-sub">茶篮与收藏只保存在本机，不发云端、不用登录。</text>
+  </view>
+
+  <view class="sub-tabs">
+    <view class="sub-tab {{tab==='cart'?'active':''}}" bind:tap="switchTab" data-tab="cart">茶篮</view>
+    <view class="sub-tab {{tab==='fav'?'active':''}}" bind:tap="switchTab" data-tab="fav">收藏</view>
+    <view class="sub-tab {{tab==='contact'?'active':''}}" bind:tap="switchTab" data-tab="contact">联系</view>
+  </view>
+
+  <!-- 茶篮 -->
+  <view wx:if="{{tab==='cart'}}" class="cart-pane">
+    <view wx:if="{{cart.length===0}}" class="empty">
+      <text class="empty-icon">茶</text>
+      <text class="empty-title">茶篮还是空的</text>
+      <text class="muted">去茶叶页挑几款，加入待购清单。</text>
+    </view>
+    <block wx:else>
+      <view class="cart-list">
+        <view class="cart-item" wx:for="{{cart}}" wx:key="id">
+          <view class="cart-thumb thumb"><image src="{{item.image}}" mode="aspectFill" /></view>
+          <view class="cart-info">
+            <text class="cart-name">{{item.name}}</text>
+            <text class="muted cart-weight">{{item.weight}}</text>
+            <view class="cart-bottom">
+              <text class="cart-weight">{{item.weight}}</text>
+              <view class="qty-ctrl">
+                <text class="qty-btn" bind:tap="changeQty" data-id="{{item.id}}" data-delta="-1">−</text>
+                <text class="qty-num">{{item.qty}}</text>
+                <text class="qty-btn" bind:tap="changeQty" data-id="{{item.id}}" data-delta="1">＋</text>
+              </view>
+            </view>
+          </view>
+          <text class="remove-btn" bind:tap="removeItem" data-id="{{item.id}}">×</text>
+        </view>
+      </view>
+      <view class="cart-summary">
+        <view class="summary-row"><text>共 {{cart.length}} 款茶 · 具体价格以门店为准</text></view>
+        <text class="summary-note muted">复制清单发给茶庄，到店确认规格与价格。</text>
+        <view class="summary-actions">
+          <view class="btn btn-outline" bind:tap="clearCart">清空</view>
+          <view class="btn btn-dark" bind:tap="exportCart">复制选茶清单</view>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <!-- 收藏 -->
+  <view wx:if="{{tab==='fav'}}" class="fav-pane">
+    <view wx:if="{{favTeas.length===0}}" class="empty">
+      <text class="empty-icon">藏</text>
+      <text class="empty-title">还没有收藏</text>
+      <text class="muted">在茶叶详情里点收藏，茶知识会存到这里。收藏不会自动入茶篮。</text>
+    </view>
+    <view wx:else class="fav-list">
+      <view class="fav-item" wx:for="{{favTeas}}" wx:key="id" bind:tap="goTea" data-id="{{item.id}}">
+        <view class="fav-thumb thumb"><image src="{{item.image}}" mode="aspectFill" /></view>
+        <view class="fav-info">
+          <text class="en">{{item.en}}</text>
+          <text class="h3">{{item.name}}</text>
+          <text class="muted fav-tagline">{{item.tagline}}</text>
+        </view>
+        <text class="fav-arrow">→</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 联系 -->
+  <view wx:if="{{tab==='contact'}}" class="contact-pane">
+    <view class="contact-card">
+      <text class="contact-brand">{{site.name}}</text>
+      <text class="muted contact-en">{{site.nameEn}} · {{site.region}}</text>
+      <view class="contact-row"><text class="c-label">门店地址</text><text class="c-value">{{site.address}}</text></view>
+      <view class="contact-row"><text class="c-label">联系电话</text><text class="c-value">{{site.phone}}</text></view>
+      <view class="contact-row"><text class="c-label">微信号</text><text class="c-value">{{site.wechat}}</text></view>
+      <view class="contact-row"><text class="c-label">营业时间</text><text class="c-value">{{site.hours}}</text></view>
+      <view class="contact-call" bind:tap="callPhone">一键拨号</view>
+      <text class="placeholder-tag">真实门店资料待补充</text>
+    </view>
+  </view>
+  <font-control bind:change="onFontChange" />
+</view>

@@ -1,0 +1,32 @@
+/* 泡茶 */
+.page-head { padding: 48rpx 40rpx 32rpx; display: flex; flex-direction: column; }
+.page-head .display { margin-top: 20rpx; }
+.head-desc { font-size: calc(25rpx * var(--fs, 1)); margin-top: 16rpx; }
+
+.tea-picker { display: flex; padding: 0 40rpx; gap: 14rpx; overflow-x: auto; }
+.picker-item { padding: 14rpx 30rpx; border: 1rpx solid rgba(37,53,44,.25); border-radius: 40rpx; font-size: calc(26rpx * var(--fs, 1)); white-space: nowrap; color: #58695d; }
+.picker-item.active { background: #2d4a3a; color: #fbfaf6; border-color: #2d4a3a; }
+
+.param-card { margin: 32rpx 40rpx; background: #2d4a3a; color: #fbfaf6; padding: 36rpx 32rpx; border-radius: 10rpx; display: flex; flex-direction: column; }
+.param-en { font-size: calc(18rpx * var(--fs, 1)); letter-spacing: 3rpx; color: #dfb296; }
+.param-name { font-family: "Songti SC", "SimSun", serif; font-size: calc(48rpx * var(--fs, 1)); margin-top: 6rpx; }
+.param-grid { display: flex; flex-wrap: wrap; margin-top: 28rpx; padding: 24rpx 0; border-top: 1rpx solid rgba(255,255,255,.2); border-bottom: 1rpx solid rgba(255,255,255,.2); }
+.param-item { width: 50%; display: flex; flex-direction: column; margin-bottom: 18rpx; }
+.param-label { font-size: calc(22rpx * var(--fs, 1)); opacity: .7; }
+.param-value { font-family: "Songti SC", "SimSun", serif; font-size: calc(36rpx * var(--fs, 1)); margin-top: 2rpx; }
+.param-value.small { font-size: calc(27rpx * var(--fs, 1)); }
+.param-rows { margin-top: 20rpx; }
+.param-row { display: flex; padding: 8rpx 0; }
+.row-label { width: 100rpx; font-size: calc(24rpx * var(--fs, 1)); color: #dfb296; flex-shrink: 0; }
+.row-value { flex: 1; font-size: calc(24rpx * var(--fs, 1)); opacity: .9; }
+
+.steps-section { padding: 12rpx 40rpx; }
+.step { display: flex; align-items: flex-start; margin-top: 28rpx; }
+.step-num { width: 48rpx; height: 48rpx; border-radius: 50%; border: 1rpx solid #ae6c4e; color: #ae6c4e; display: flex; align-items: center; justify-content: center; font-size: calc(24rpx * var(--fs, 1)); flex-shrink: 0; }
+.step-text { flex: 1; font-size: calc(27rpx * var(--fs, 1)); line-height: 1.7; margin-left: 20rpx; }
+
+.mistake-box { margin: 40rpx 40rpx 0; padding: 26rpx; background: #fbfaf6; border-left: 3rpx solid #ae6c4e; display: flex; flex-direction: column; }
+.mistake-text { font-size: calc(26rpx * var(--fs, 1)); margin-top: 10rpx; }
+
+.note-box { margin: 32rpx 40rpx 50rpx; padding: 24rpx; background: #e7e0d2; }
+.note-text { font-size: calc(23rpx * var(--fs, 1)); }
